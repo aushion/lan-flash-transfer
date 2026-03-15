@@ -1,0 +1,39 @@
+{
+  "name": "lan-drop",
+  "version": "1.2.0",
+  "description": "局域网文件快传 — WebRTC P2P · Web + Electron",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "npm run web",
+    "web": "node server.js",
+    "desktop": "electron .",
+    "build:desktop": "electron-builder"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "devDependencies": {
+    "electron": "^38.1.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.landrop.app",
+    "productName": "LAN Drop",
+    "files": [
+      "index.html",
+      "server.js",
+      "ws-server.js",
+      "electron/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "target": "dmg"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  }
+}
